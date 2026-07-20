@@ -1,0 +1,74 @@
+---
+title: Publishing guide
+description: The shortest safe path from an analytical result to a consistent published page.
+---
+
+## Add a page
+
+Create an `.mdx` file in `content/docs`. A minimal page looks like this:
+
+```mdx
+---
+title: Clear, specific page title
+description: One sentence explaining why the page matters.
+---
+
+## Executive finding
+
+State the answer before presenting the journey.
+
+## Evidence
+
+Show only the evidence needed to support the finding.
+
+## Recommendation
+
+Name the action, owner, and next decision.
+
+## Method and limitations
+
+Explain enough for another analyst to assess and reproduce the work.
+```
+
+## Publish it
+
+<Steps>
+  <Step>
+    Create a branch and add the page, supporting images, or browser-safe data files.
+  </Step>
+  <Step>
+    Run `pnpm dev` and review the page locally at `http://localhost:3000`.
+  </Step>
+  <Step>
+    Run `pnpm lint`, `pnpm types:check`, and `pnpm build`.
+  </Step>
+  <Step>
+    Open a pull request. Another team member checks the analysis, writing, accessibility, and use of the
+    shared visual system.
+  </Step>
+  <Step>
+    Merge to `main`. GitHub Actions builds and publishes the static site automatically.
+  </Step>
+</Steps>
+
+## Handling charts and generated reports
+
+Prefer one of these approaches, in order:
+
+1. Express the result using an approved MDX component such as `MetricGrid`, `BarChart`, or a table.
+2. Export a chart as an accessible SVG or PNG and include its source data or method.
+3. Build a reviewed React component for genuinely useful browser-side interaction.
+4. Link to a standalone generated HTML report only when conversion is impractical.
+
+<Callout title="Why not paste arbitrary HTML?" type="warning">
+  Standalone HTML can bring its own fonts, colours, scripts, tracking, and accessibility problems. It also
+  recreates the visual inconsistency this knowledge base is intended to solve.
+</Callout>
+
+## Never publish
+
+- Credentials, tokens, connection strings, or private keys.
+- Row-level personal or confidential data.
+- Internal API responses that readers are not authorised to access.
+- Unreviewed JavaScript, third-party embeds, or npm packages.
+- Claims without enough context to interpret their scope and uncertainty.

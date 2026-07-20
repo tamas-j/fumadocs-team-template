@@ -1,0 +1,78 @@
+---
+title: Customer contact drivers
+description: Example of a concise, decision-oriented analytics report.
+---
+
+This example demonstrates the recommended structure for an analytical page. The figures are fictional.
+
+## Executive finding
+
+Customers contacting support about account access are disproportionately responsible for repeat
+contacts. Improving recovery guidance is the clearest near-term opportunity.
+
+<MetricGrid>
+  <Metric label="Contacts analysed" value="18,420" detail="Previous 12 weeks" />
+  <Metric label="Repeat contact rate" value="14.8%" detail="Down 1.2 points" trend="up" />
+  <Metric label="Access-related" value="31%" detail="Largest contact driver" />
+  <Metric label="Potential reduction" value="8–11%" detail="Modelled range" trend="up" />
+</MetricGrid>
+
+## Evidence
+
+<BarChart
+  data={[
+    { label: 'Account access', value: 31, displayValue: '31%' },
+    { label: 'Billing query', value: 23, displayValue: '23%' },
+    { label: 'Product help', value: 18, displayValue: '18%' },
+    { label: 'Data correction', value: 11, displayValue: '11%' },
+    { label: 'Other', value: 17, displayValue: '17%' },
+  ]}
+  max={35}
+  caption="Share of inbound contacts by primary reason; fictional demonstration data."
+/>
+
+The account-access cohort also had the highest seven-day repeat-contact rate. The relationship remained
+after controlling for channel and customer tenure, although this observational analysis does not by
+itself establish causality.
+
+| Contact reason | First-contact resolution | Seven-day repeat rate |
+| --- | ---: | ---: |
+| Account access | 71% | 21% |
+| Billing query | 83% | 12% |
+| Product help | 79% | 15% |
+| Data correction | 86% | 9% |
+
+## Recommendation
+
+<Steps>
+  <Step>
+    Add clearer recovery instructions at the two highest-volume failure points.
+  </Step>
+  <Step>
+    Pilot the change with 20% of eligible traffic for four weeks.
+  </Step>
+  <Step>
+    Measure successful recovery, subsequent contact rate, and unintended lockouts.
+  </Step>
+</Steps>
+
+## Method and limitations
+
+<Tabs items={['Method', 'Limitations', 'Definitions']}>
+  <Tab value="Method">
+    Contact records were grouped by primary reason and joined to subsequent contacts using a pseudonymous
+    customer identifier. Rates were calculated over a rolling twelve-week window.
+  </Tab>
+  <Tab value="Limitations">
+    Contact-reason labels contain classification error, and customers who abandon before reaching support
+    are not represented. The modelled reduction is a planning estimate, not a forecast.
+  </Tab>
+  <Tab value="Definitions">
+    **Repeat contact:** another assisted contact from the same customer within seven days of the original
+    interaction.
+  </Tab>
+</Tabs>
+
+<Callout title="Decision owner" type="info">
+  Customer Operations · Review date: 30 September 2026
+</Callout>
